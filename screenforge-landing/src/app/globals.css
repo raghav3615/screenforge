@@ -47,7 +47,7 @@ html.dark { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 
 body {
   background: var(--bg);
@@ -181,15 +181,18 @@ body {
 }
 .bento p { font-size: 14px; line-height: 1.6; color: var(--text-2); }
 
-/* giant footer word */
-.wordmark-giant {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 700; letter-spacing: -0.05em; line-height: .85;
-  -webkit-text-stroke: 1px var(--line-strong);
-  color: transparent;
-  user-select: none;
+/* giant footer word — SVG <text textLength> stretches to the container,
+   so it fits at every width instead of overflowing like a vw-sized div */
+.wordmark-svg-text {
+  font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
+  font-size: 168px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  fill: transparent;
+  stroke: var(--line-strong);
+  stroke-width: 1.25px;
 }
-.dark .wordmark-giant { -webkit-text-stroke: 1px rgba(255,255,255,.14); }
+.dark .wordmark-svg-text { stroke: rgba(255,255,255,.16); }
 
 /* table */
 .spec-table th, .spec-table td { padding: 14px 16px; font-size: 13.5px; text-align: left; }

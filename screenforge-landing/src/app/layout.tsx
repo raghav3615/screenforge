@@ -3,13 +3,19 @@ import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import './globals.css'
 import { Analytics } from "@vercel/analytics/next"
+import {
+  SITE_URL as siteUrl,
+  SITE_NAME,
+  SITE_DESCRIPTION,
+  SITE_OG_IMAGE as ogImage,
+  SITE_OG_IMAGE_WIDTH as ogWidth,
+  SITE_OG_IMAGE_HEIGHT as ogHeight,
+  absoluteUrl,
+} from '@/lib/site'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 const display = Inter_Tight({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' })
-
-const siteUrl = 'https://screenforge.app'
-const ogImage = `${siteUrl}/hero-thumbnail.png`
 
 export const viewport: Viewport = {
   themeColor: [
@@ -23,12 +29,13 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  // Brand first: a search for "screenforge" must match the title exactly.
+  // Child pages use the template ("FAQ | ScreenForge") — never repeat the brand.
   title: {
-    default: 'ScreenForge — See where your day really goes',
+    default: 'ScreenForge — Free Windows Screen Time Tracker',
     template: '%s | ScreenForge',
   },
-  description:
-    'Free, open-source Windows screen time tracker. Native dashboard, offline-first, no account. All data stays on your machine. Download for Windows 10/11 (MIT).',
+  description: SITE_DESCRIPTION,
   keywords: [
     'screen time tracker',
     'Windows screen time',
@@ -63,28 +70,32 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: siteUrl,
+    url: '/',
     siteName: 'ScreenForge',
-    title: 'ScreenForge — See where your day really goes',
-    description: 'Free, open-source Windows screen time tracker. Native, offline-first, private by design.',
-    images: [{ url: ogImage, width: 1200, height: 630, alt: 'ScreenForge — Windows screen time dashboard', type: 'image/png' }],
+    title: 'ScreenForge — Free Windows Screen Time Tracker',
+    description: SITE_DESCRIPTION,
+    images: [{ url: ogImage, width: ogWidth, height: ogHeight, alt: 'ScreenForge — Windows screen time dashboard', type: 'image/png' }],
   },
   twitter: {
     card: 'summary_large_image',
     site: '@raghav_dadhich',
     creator: '@raghav_dadhich',
-    title: 'ScreenForge — See where your day really goes',
-    description: 'Free, open-source Windows screen time tracker. Native, offline-first, private by design.',
-    images: [ogImage],
+    title: 'ScreenForge — Free Windows Screen Time Tracker',
+    description: SITE_DESCRIPTION,
+    images: [{ url: ogImage, width: ogWidth, height: ogHeight, alt: 'ScreenForge — Windows screen time dashboard' }],
   },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
-  alternates: { canonical: siteUrl },
+  alternates: { canonical: '/' },
+  manifest: '/manifest.webmanifest',
   verification: {
-    // add when you have them: google: '...', yandex: '...'
+    // Google Search Console: add the HTML-tag token here (or a DNS TXT record),
+    // then request indexing for https://screenforge.ragzus.tech/ — this is what
+    // makes the site rank #1 for a "screenforge" search; metadata alone can't.
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
   },
   other: {
     'msapplication-TileColor': '#09090b',
@@ -95,6 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const softwareJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
+    '@id': `${siteUrl}/#software`,
     name: 'ScreenForge',
     alternateName: 'ScreenForge Windows Tracker',
     applicationCategory: 'ProductivityApplication',
@@ -104,8 +116,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     author: { '@type': 'Person', name: 'Raghav Dadhich', url: 'https://ragzus.tech' },
     publisher: { '@type': 'Organization', name: 'ScreenForge', url: siteUrl, logo: { '@type': 'ImageObject', url: `${siteUrl}/icon.png` } },
     softwareVersion: '1.0.1',
-    downloadUrl: 'https://screenforge.app/ScreenForge-1.0.1-win-x64.exe',
-    installUrl: 'https://screenforge.app/#download',
+    url: siteUrl,
+    downloadUrl: absoluteUrl('/ScreenForge-1.0.1-win-x64.exe'),
+    installUrl: absoluteUrl('/#download'),
     screenshot: ogImage,
     featureList: ['Screen time tracking', 'App usage breakdown', 'Notification tracking', 'Customizable themes', 'Local data storage', 'No account required'],
     license: 'https://github.com/raghav3615/screenforge/blob/main/LICENSE',
@@ -116,19 +129,37 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const websiteJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'ScreenForge',
+    '@id': `${siteUrl}/#website`,
+    name: SITE_NAME,
+    alternateName: 'ScreenForge Windows',
     url: siteUrl,
-    publisher: { '@type': 'Organization', name: 'ScreenForge', url: siteUrl, logo: { '@type': 'ImageObject', url: `${siteUrl}/icon.png` } },
-    potentialAction: { '@type': 'SearchAction', target: `${siteUrl}/faq?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
+    inLanguage: 'en',
+    description: SITE_DESCRIPTION,
+    publisher: { '@id': `${siteUrl}/#organization` },
+    mainEntity: { '@id': `${siteUrl}/#software` },
   }
 
   const orgJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${siteUrl}/#organization`,
     name: 'ScreenForge',
+    alternateName: 'ScreenForge',
     url: siteUrl,
-    logo: `${siteUrl}/icon.png`,
+    logo: { '@type': 'ImageObject', url: `${siteUrl}/icon.png`, width: 512, height: 512 },
     sameAs: ['https://github.com/raghav3615/screenforge', 'https://x.com/raghav_dadhich'],
+  }
+
+  const webpageJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${siteUrl}/#webpage`,
+    url: siteUrl,
+    name: 'ScreenForge — Free Windows Screen Time Tracker',
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: { '@id': `${siteUrl}/#software` },
+    inLanguage: 'en',
+    primaryImageOfPage: ogImage,
   }
 
   return (
@@ -138,6 +169,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webpageJsonLd) }} />
       </head>
       <body className={`${inter.variable} ${display.variable} ${mono.variable} font-sans`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>

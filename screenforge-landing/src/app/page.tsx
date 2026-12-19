@@ -8,16 +8,18 @@ import Footer from '@/components/Footer'
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <>
       <Header />
-      <Hero />
-      <div className="mt-16 sm:mt-20">
-        <Marquee />
-      </div>
-      <Features />
-      <Showcase />
-      <HowAndCompare />
+      <main className="min-h-screen">
+        <Hero />
+        <div className="mt-16 sm:mt-20">
+          <Marquee />
+        </div>
+        <Features />
+        <Showcase />
+        <HowAndCompare />
+      </main>
       <Footer />
-    </main>
+    </>
   )
 }

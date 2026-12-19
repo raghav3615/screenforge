@@ -6,9 +6,23 @@ import { useGithubStars, formatStars } from '@/lib/useGithubStars'
 
 const GITHUB_REPO = 'raghav3615/screenforge'
 
+const productLinks = [
+  { label: 'Features', href: '/#features' },
+  { label: 'Tour', href: '/#product' },
+  { label: 'Download', href: '/#download' },
+  { label: 'FAQ', href: '/faq' },
+]
+
+const developerLinks = [
+  { label: 'Source', href: `https://github.com/${GITHUB_REPO}` },
+  { label: 'Releases', href: `https://github.com/${GITHUB_REPO}/releases` },
+  { label: 'Issues', href: `https://github.com/${GITHUB_REPO}/issues` },
+]
+
 export default function Footer() {
   const stars = useGithubStars()
   const label = formatStars(stars)
+  const year = new Date().getFullYear()
 
   return (
     <footer id="download" className="border-t border-[var(--line)] overflow-hidden" role="contentinfo">
@@ -21,7 +35,7 @@ export default function Footer() {
           className="relative overflow-hidden rounded-3xl border border-[var(--line-strong)] bg-[var(--panel)] px-6 py-14 sm:px-14 sm:py-20 text-center"
         >
           <div className="absolute inset-0 grid-bg opacity-70" aria-hidden="true" />
-          <div aria-hidden="true" className="absolute left-1/2 top-0 h-[280px] w-[560px] -translate-x-1/2 rounded-full blur-[100px]" style={{ background: 'var(--glow)' }} />
+          <div aria-hidden="true" className="absolute left-1/2 top-0 h-[280px] w-[560px] max-w-full -translate-x-1/2 rounded-full blur-[100px]" style={{ background: 'var(--glow)' }} />
           <div className="relative">
             <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--bg-soft)]">
               <Image src="/logo.png" alt="ScreenForge" width={32} height={32} className="rounded-lg" />
@@ -44,57 +58,78 @@ export default function Footer() {
           </div>
         </motion.div>
 
-        <div className="mt-14 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
-            <a href="/" className="flex items-center gap-2.5" aria-label="ScreenForge home">
-              <Image src="/logo.png" alt="ScreenForge" width={26} height={26} className="rounded-md" />
-              <span className="font-display text-[15px] font-semibold tracking-tight">ScreenForge</span>
-            </a>
-            <p className="mt-3 max-w-xs text-[13.5px] leading-relaxed text-[var(--text-2)]">
-              A native Windows screen-time dashboard. Track usage, cut interruptions, stay in flow.
-            </p>
-            <div className="mt-4 flex items-center gap-2">
-              <a href={`https://github.com/${GITHUB_REPO}`} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[var(--line)] text-[var(--text-2)] hover:text-[var(--text-1)] hover:border-[var(--line-strong)] transition-colors">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" /></svg>
+        {/* xevrion.dev-style footer: quiet 13px rows — brand/copyright on top,
+            inline links below, socials pushed right. No boxed columns. */}
+        <div className="mt-14 flex flex-col gap-5 pb-2 text-[13px] text-[var(--text-3)]">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+            <div className="flex items-center gap-3">
+              <a href="/" className="flex items-center gap-2.5 text-[var(--text-1)]" aria-label="ScreenForge home">
+                <Image src="/logo.png" alt="" width={24} height={24} className="h-6 w-6 rounded-md" aria-hidden="true" />
+                <span className="font-display text-[13px] font-semibold tracking-tight">ScreenForge</span>
               </a>
-              <a href="https://x.com/raghav_dadhich" target="_blank" rel="noopener noreferrer" aria-label="X" className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[var(--line)] text-[var(--text-2)] hover:text-[var(--text-1)] hover:border-[var(--line-strong)] transition-colors">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+              <span className="text-[var(--text-3)]">© {year} ScreenForge</span>
+            </div>
+            <span className="hidden items-center gap-1.5 md:flex">
+              Forged on Windows by{' '}
+              <a href="https://ragzus.tech/" target="_blank" rel="noopener noreferrer" className="text-[var(--text-2)] transition-colors duration-150 hover:text-[var(--text-1)]">
+                Raghav Dadhich
+              </a>
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <nav aria-label="Product" className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              {productLinks.map((l) => (
+                <a key={l.href} href={l.href} className="inline-flex min-h-6 items-center text-[var(--text-2)] transition-colors duration-150 hover:text-[var(--text-1)]">
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+            <span aria-hidden="true" className="hidden h-3 w-px bg-[var(--line-strong)] sm:block" />
+            <nav aria-label="Developers" className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              {developerLinks.map((l) => (
+                <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center text-[var(--text-2)] transition-colors duration-150 hover:text-[var(--text-1)]">
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+            <div className="flex items-center gap-4 sm:ml-auto">
+              <span className="hidden font-mono text-[11px] text-[var(--text-3)] lg:inline">v1.0.1 · win-x64 · MIT</span>
+              <a
+                href={`https://github.com/${GITHUB_REPO}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={stars !== null ? `GitHub — ${stars} stars` : 'GitHub'}
+                className="inline-flex min-h-6 items-center text-[var(--text-2)] transition-colors duration-150 hover:text-[var(--text-1)]"
+              >
+                GitHub{label !== null ? <span className="tabular-nums text-[var(--text-3)]">&nbsp;· {label} ★</span> : null}
+              </a>
+              <a href="https://x.com/raghav_dadhich" target="_blank" rel="noopener noreferrer" aria-label="ScreenForge on X" className="inline-flex min-h-6 items-center text-[var(--text-2)] transition-colors duration-150 hover:text-[var(--text-1)]">
+                X
+              </a>
+              <a href="https://ragzus.tech" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-6 items-center text-[var(--text-2)] transition-colors duration-150 hover:text-[var(--text-1)]">
+                Author
               </a>
             </div>
           </div>
-          <nav aria-label="Product">
-            <h3 className="font-mono text-[11px] tracking-[0.14em] text-[var(--text-3)] uppercase">Product</h3>
-            <ul className="mt-4 space-y-2.5 text-[13.5px]">
-              <li><a className="text-[var(--text-2)] hover:text-[var(--text-1)]" href="/#features">Features</a></li>
-              <li><a className="text-[var(--text-2)] hover:text-[var(--text-1)]" href="/#product">Tour</a></li>
-              <li><a className="text-[var(--text-2)] hover:text-[var(--text-1)]" href="/#download">Download</a></li>
-              <li><a className="text-[var(--text-2)] hover:text-[var(--text-1)]" href="/faq">FAQ</a></li>
-            </ul>
-          </nav>
-          <nav aria-label="Developers">
-            <h3 className="font-mono text-[11px] tracking-[0.14em] text-[var(--text-3)] uppercase">Developers</h3>
-            <ul className="mt-4 space-y-2.5 text-[13.5px]">
-              <li><a className="text-[var(--text-2)] hover:text-[var(--text-1)]" href={`https://github.com/${GITHUB_REPO}`} target="_blank" rel="noopener noreferrer">Source</a></li>
-              <li><a className="text-[var(--text-2)] hover:text-[var(--text-1)]" href={`https://github.com/${GITHUB_REPO}/releases`} target="_blank" rel="noopener noreferrer">Releases</a></li>
-              <li><a className="text-[var(--text-2)] hover:text-[var(--text-1)]" href={`https://github.com/${GITHUB_REPO}/issues`} target="_blank" rel="noopener noreferrer">Issues</a></li>
-            </ul>
-          </nav>
-          <nav aria-label="Meta">
-            <h3 className="font-mono text-[11px] tracking-[0.14em] text-[var(--text-3)] uppercase">Meta</h3>
-            <ul className="mt-4 space-y-2.5 text-[13.5px]">
-              <li><a className="text-[var(--text-2)] hover:text-[var(--text-1)]" href="https://ragzus.tech" target="_blank" rel="noopener noreferrer">Author</a></li>
-              <li><span className="text-[var(--text-2)]">MIT License</span></li>
-              <li><span className="font-mono text-[12px] text-[var(--text-3)]">v1.0.1 · win-x64</span></li>
-            </ul>
-          </nav>
         </div>
 
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[var(--line)] pt-6">
-          <p className="text-[12px] text-[var(--text-3)]">© {new Date().getFullYear()} ScreenForge · Open source under MIT.</p>
-          <p className="text-[12px] text-[var(--text-3)]">Forged on Windows by <a href="https://ragzus.tech/" target="_blank" rel="noopener noreferrer" className="text-[var(--text-1)] hover:underline">Raghav Dadhich</a></p>
+        {/* Giant wordmark as SVG with textLength: always exactly container
+            width at every viewport — the old 19vw div overflowed/clipped. */}
+        <div aria-hidden="true" className="mt-6 w-full max-w-full select-none">
+          <svg viewBox="0 0 1200 150" className="block h-auto w-full" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet">
+            <text
+              x="600"
+              y="122"
+              textAnchor="middle"
+              textLength="1180"
+              lengthAdjust="spacingAndGlyphs"
+              className="wordmark-svg-text"
+            >
+              SCREENFORGE
+            </text>
+          </svg>
         </div>
-
-        <div aria-hidden="true" className="wordmark-giant mt-10 select-none text-center text-[19vw] sm:text-[15vw] lg:text-[13.5vw] leading-[0.8] tracking-[-0.05em] translate-y-[0.08em]">SCREENFORGE</div>
       </div>
     </footer>
   )

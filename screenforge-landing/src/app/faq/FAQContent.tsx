@@ -112,9 +112,10 @@ export default function FAQContent() {
     }
 
     return (
-        <main className="min-h-screen">
+        <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
             <Header />
+            <main className="min-h-screen">
             <section className="pt-32 pb-20" aria-labelledby="faq-title">
                 <div className="max-w-3xl mx-auto px-4 sm:px-6">
                     <motion.header
@@ -159,7 +160,8 @@ export default function FAQContent() {
                     </motion.div>
                 </div>
             </section>
+            </main>
             <Footer />
-        </main>
+        </>
     )
 }

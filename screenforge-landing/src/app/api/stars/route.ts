@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { SITE_URL } from '@/lib/site'
 
 export const revalidate = 3600 // ISR: cache 1h at edge
 
@@ -11,7 +12,7 @@ export async function GET() {
       headers: {
         Accept: 'application/vnd.github.v3+json',
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        'User-Agent': 'screenforge.app',
+        'User-Agent': `screenforge-landing (${SITE_URL})`,
       },
       next: { revalidate: 3600 },
     })

@@ -38,9 +38,9 @@ export default function Hero() {
           </a>
 
           <h1 id="hero-title" className="display mt-6 text-[44px] sm:text-[68px] lg:text-[80px]">
-            See where your
+            ScreenForge — see
             <br />
-            day <span className="italic font-light">really</span> goes.
+            where your day <span className="italic font-light">really</span> goes.
           </h1>
 
           <p className="body-tight mx-auto mt-6 max-w-xl text-[16px] sm:text-[18px] leading-relaxed text-[var(--text-2)]">
